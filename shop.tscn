@@ -1,0 +1,2181 @@
+[gd_scene format=3 uid="uid://b1ab5u3vl87go"]
+
+[ext_resource type="Script" path="res://Player.cs" id="Player"]
+[ext_resource type="Script" path="res://Knife.cs" id="Knife"]
+[ext_resource type="Script" path="res://Hands.cs" id="Hands"]
+[ext_resource type="Script" path="res://MeatType.cs" id="MeatType"]
+[ext_resource type="Script" path="res://MeatScale.cs" id="MeatScale"]
+[ext_resource type="Script" path="res://StorageBin.cs" id="StorageBin"]
+[ext_resource type="Script" path="res://MeatTray.cs" id="MeatTray"]
+[ext_resource type="Script" path="res://HangingMeat.cs" id="HangingMeat"]
+[ext_resource type="Script" path="res://ShopGame.cs" id="ShopGame"]
+[ext_resource type="Script" path="res://Sfx.cs" id="Sfx"]
+[ext_resource type="Script" path="res://GameMenu.cs" id="GameMenu"]
+[ext_resource type="Script" path="res://PackShelf.cs" id="PackShelf"]
+[ext_resource type="Script" path="res://RivalShop.cs" id="RivalShop"]
+[ext_resource type="Script" path="res://DeliveryVan.cs" id="DeliveryVan"]
+[ext_resource type="Script" path="res://ShopBook.cs" id="ShopBook"]
+[ext_resource type="Shader" path="res://tiles.gdshader" id="tiles"]
+[ext_resource type="Shader" path="res://block.gdshader" id="block"]
+[ext_resource type="ArrayMesh" path="res://knife_blade.obj" id="kblade"]
+[ext_resource type="ArrayMesh" path="res://knife_handle.obj" id="khandle"]
+
+[sub_resource type="ShaderMaterial" id="m_wall"]
+shader = ExtResource("tiles")
+shader_parameter/tile_colour = Color(0.84, 0.87, 0.85, 1)
+shader_parameter/grout_colour = Color(0.5, 0.5, 0.47, 1)
+shader_parameter/tile_size = 0.2
+shader_parameter/shine = 0.75
+shader_parameter/dirt = 0.28
+
+[sub_resource type="ShaderMaterial" id="m_front"]
+shader = ExtResource("tiles")
+shader_parameter/tile_colour = Color(0.62, 0.13, 0.11, 1)
+shader_parameter/grout_colour = Color(0.75, 0.72, 0.68, 1)
+shader_parameter/tile_size = 0.15
+shader_parameter/shine = 0.8
+shader_parameter/dirt = 0.2
+
+[sub_resource type="ShaderMaterial" id="m_floor"]
+shader = ExtResource("tiles")
+shader_parameter/tile_colour = Color(0.42, 0.4, 0.38, 1)
+shader_parameter/grout_colour = Color(0.24, 0.23, 0.22, 1)
+shader_parameter/tile_size = 0.4
+shader_parameter/shine = 0.55
+shader_parameter/dirt = 0.7
+
+[sub_resource type="StandardMaterial3D" id="m_steel"]
+albedo_color = Color(0.66, 0.68, 0.7, 1)
+metallic = 0.65
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="m_dsteel"]
+albedo_color = Color(0.42, 0.44, 0.46, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="m_paint"]
+albedo_color = Color(0.88, 0.87, 0.82, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="m_road"]
+albedo_color = Color(0.17, 0.17, 0.18, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="ShaderMaterial" id="m_pave"]
+shader = ExtResource("tiles")
+shader_parameter/tile_colour = Color(0.52, 0.49, 0.45, 1)
+shader_parameter/grout_colour = Color(0.33, 0.31, 0.29, 1)
+shader_parameter/tile_size = 0.5
+shader_parameter/shine = 0.1
+shader_parameter/dirt = 0.6
+
+[sub_resource type="StandardMaterial3D" id="m_blade"]
+albedo_color = Color(0.8, 0.82, 0.85, 1)
+metallic = 0.75
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="m_handle"]
+albedo_color = Color(0.2, 0.115, 0.07, 1)
+metallic = 0
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="m_black"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+metallic = 0
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="m_cover"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+metallic = 0
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="m_display"]
+albedo_color = Color(0.03, 0.035, 0.03, 1)
+metallic = 0
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="m_red"]
+albedo_color = Color(0.55, 0.05, 0.05, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="m_tube"]
+shading_mode = 0
+albedo_color = Color(1, 0.98, 0.93, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_board"]
+albedo_color = Color(0.06, 0.13, 0.1, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="m_wood"]
+albedo_color = Color(0.42, 0.27, 0.16, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="m_insul"]
+albedo_color = Color(0.86, 0.89, 0.92, 1)
+metallic = 0
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="m_note"]
+albedo_color = Color(0.62, 0.6, 0.36, 1)
+metallic = 0
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="m_line"]
+no_depth_test = true
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="ShaderMaterial" id="m_block"]
+shader = ExtResource("block")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.66, 0.78, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.97, 0.93, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 2
+tonemap_white = 4.0
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 1.6
+
+[sub_resource type="Resource" id="t_chicken"]
+script = ExtResource("MeatType")
+DisplayName = "Chicken"
+PricePerKg = 240
+VendorPricePerKg = 170
+PiecesPerOrder = 4
+WholeSize = Vector3(0.25, 0.1, 0.17)
+WholeBird = true
+SoftBones = true
+Roundness = 2.5
+SliceAboveWeight = 5.0
+SliceAboveLength = 0.4
+StrokePerArea = 25.0
+LeanDark = Color(0.80, 0.50, 0.44, 1)
+LeanLight = Color(0.90, 0.66, 0.58, 1)
+Fat = Color(0.94, 0.86, 0.70, 1)
+FatEdge = 0.0
+Marbling = 0.12
+Seams = 0.25
+
+[sub_resource type="Resource" id="t_mutton"]
+script = ExtResource("MeatType")
+DisplayName = "Mutton"
+PricePerKg = 850
+VendorPricePerKg = 680
+PiecesPerOrder = 1
+WholeSize = Vector3(0.3, 0.11, 0.15)
+Roundness = 2.6
+StrokePerArea = 45.0
+LeanDark = Color(0.33, 0.07, 0.065, 1)
+LeanLight = Color(0.55, 0.17, 0.14, 1)
+Fat = Color(0.93, 0.89, 0.83, 1)
+FatEdge = 0.006
+Marbling = 0.2
+Seams = 0.9
+BoneRadius = 0.014
+
+[sub_resource type="Resource" id="t_beef"]
+script = ExtResource("MeatType")
+DisplayName = "Beef"
+PricePerKg = 400
+VendorPricePerKg = 290
+PiecesPerOrder = 1
+WholeSize = Vector3(0.34, 0.11, 0.2)
+Roundness = 3.4
+SliceAboveWeight = 1.8
+StrokePerArea = 38.0
+LeanDark = Color(0.40, 0.045, 0.05, 1)
+LeanLight = Color(0.68, 0.14, 0.12, 1)
+Fat = Color(0.90, 0.79, 0.60, 1)
+FatEdge = 0.01
+Marbling = 0.95
+Seams = 0.8
+
+[sub_resource type="Resource" id="t_carcass"]
+script = ExtResource("MeatType")
+DisplayName = "Carcass"
+PricePerKg = 0
+VendorPricePerKg = 70
+PiecesPerOrder = 1
+WholeSize = Vector3(1, 1, 1)
+LeanDark = Color(0.50, 0.12, 0.10, 1)
+LeanLight = Color(0.70, 0.27, 0.22, 1)
+Fat = Color(0.92, 0.84, 0.75, 1)
+Marbling = 0.3
+Seams = 0.7
+Membrane = 0.75
+
+[sub_resource type="Resource" id="t_skin"]
+script = ExtResource("MeatType")
+DisplayName = "Chicken skin"
+PricePerKg = 0
+VendorPricePerKg = 70
+PiecesPerOrder = 1
+WholeSize = Vector3(1, 1, 1)
+LeanDark = Color(0.90, 0.66, 0.50, 1)
+LeanLight = Color(0.97, 0.80, 0.63, 1)
+Fat = Color(0.97, 0.86, 0.66, 1)
+Marbling = 0.0
+Seams = 0.0
+Membrane = 0.5
+
+[sub_resource type="BoxMesh" id="box1"]
+material = SubResource("m_floor")
+size = Vector3(6.2, 0.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="col2"]
+size = Vector3(6.2, 0.2, 4.2)
+
+[sub_resource type="BoxMesh" id="box3"]
+material = SubResource("m_wall")
+size = Vector3(6.2, 3.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="col4"]
+size = Vector3(6.2, 3.2, 0.2)
+
+[sub_resource type="BoxMesh" id="box5"]
+material = SubResource("m_wall")
+size = Vector3(0.2, 3.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="col6"]
+size = Vector3(0.2, 3.2, 4.2)
+
+[sub_resource type="BoxMesh" id="box7"]
+material = SubResource("m_wall")
+size = Vector3(0.2, 3.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="col8"]
+size = Vector3(0.2, 3.2, 4.2)
+
+[sub_resource type="BoxMesh" id="box9"]
+material = SubResource("m_paint")
+size = Vector3(6.4, 0.15, 4.4)
+
+[sub_resource type="BoxShape3D" id="col10"]
+size = Vector3(6.4, 0.15, 4.4)
+
+[sub_resource type="BoxMesh" id="box11"]
+material = SubResource("m_front")
+size = Vector3(6.2, 0.45, 0.2)
+
+[sub_resource type="BoxShape3D" id="col12"]
+size = Vector3(6.2, 0.45, 0.2)
+
+[sub_resource type="BoxMesh" id="box13"]
+material = SubResource("m_front")
+size = Vector3(0.25, 3.1, 0.25)
+
+[sub_resource type="BoxShape3D" id="col14"]
+size = Vector3(0.25, 3.1, 0.25)
+
+[sub_resource type="BoxMesh" id="box15"]
+material = SubResource("m_front")
+size = Vector3(0.25, 3.1, 0.25)
+
+[sub_resource type="BoxShape3D" id="col16"]
+size = Vector3(0.25, 3.1, 0.25)
+
+[sub_resource type="BoxMesh" id="box17"]
+material = SubResource("m_dsteel")
+size = Vector3(5.7, 0.28, 0.3)
+
+[sub_resource type="BoxMesh" id="box18"]
+material = SubResource("m_steel")
+size = Vector3(6, 0.9, 0.8)
+
+[sub_resource type="BoxShape3D" id="col19"]
+size = Vector3(6, 0.9, 0.8)
+
+[sub_resource type="BoxMesh" id="box20"]
+material = SubResource("m_front")
+size = Vector3(6, 0.86, 0.03)
+
+[sub_resource type="BoxMesh" id="box21"]
+material = SubResource("m_front")
+size = Vector3(6, 0.8, 0.02)
+
+[sub_resource type="CylinderMesh" id="blockmesh"]
+material = SubResource("m_block")
+top_radius = 0.33
+bottom_radius = 0.34
+height = 0.1
+radial_segments = 40
+
+[sub_resource type="CylinderShape3D" id="blockshape"]
+radius = 0.33
+height = 0.1
+
+[sub_resource type="BoxMesh" id="box23"]
+material = SubResource("m_dsteel")
+size = Vector3(0.34, 0.07, 0.34)
+
+[sub_resource type="BoxShape3D" id="col24"]
+size = Vector3(0.34, 0.07, 0.34)
+
+[sub_resource type="BoxMesh" id="box25"]
+material = SubResource("m_dsteel")
+size = Vector3(0.1, 0.03, 0.1)
+
+[sub_resource type="BoxMesh" id="box26"]
+material = SubResource("m_steel")
+size = Vector3(0.42, 0.012, 0.34)
+
+[sub_resource type="BoxShape3D" id="col27"]
+size = Vector3(0.42, 0.012, 0.34)
+
+[sub_resource type="BoxMesh" id="box28"]
+material = SubResource("m_steel")
+size = Vector3(0.008, 0.03, 0.34)
+
+[sub_resource type="BoxShape3D" id="col29"]
+size = Vector3(0.008, 0.03, 0.34)
+
+[sub_resource type="BoxMesh" id="box30"]
+material = SubResource("m_steel")
+size = Vector3(0.008, 0.03, 0.34)
+
+[sub_resource type="BoxShape3D" id="col31"]
+size = Vector3(0.008, 0.03, 0.34)
+
+[sub_resource type="BoxMesh" id="box32"]
+material = SubResource("m_steel")
+size = Vector3(0.42, 0.03, 0.008)
+
+[sub_resource type="BoxShape3D" id="col33"]
+size = Vector3(0.42, 0.03, 0.008)
+
+[sub_resource type="BoxMesh" id="box34"]
+material = SubResource("m_steel")
+size = Vector3(0.42, 0.03, 0.008)
+
+[sub_resource type="BoxShape3D" id="col35"]
+size = Vector3(0.42, 0.03, 0.008)
+
+[sub_resource type="BoxMesh" id="box36"]
+material = SubResource("m_dsteel")
+size = Vector3(0.035, 0.34, 0.03)
+
+[sub_resource type="BoxMesh" id="box37"]
+material = SubResource("m_black")
+size = Vector3(0.26, 0.1, 0.04)
+
+[sub_resource type="BoxShape3D" id="col38"]
+size = Vector3(0.26, 0.1, 0.04)
+
+[sub_resource type="BoxMesh" id="box39"]
+material = SubResource("m_display")
+size = Vector3(0.22, 0.065, 0.004)
+
+[sub_resource type="BoxShape3D" id="col40"]
+size = Vector3(0.4, 0.3, 0.32)
+
+[sub_resource type="BoxShape3D" id="col41"]
+size = Vector3(0.3, 0.14, 0.36)
+
+[sub_resource type="BoxMesh" id="box42"]
+material = SubResource("m_cover")
+size = Vector3(0.26, 0.006, 0.32)
+
+[sub_resource type="BoxMesh" id="box43"]
+material = SubResource("m_cover")
+size = Vector3(0.256, 0.006, 0.32)
+
+[sub_resource type="BoxMesh" id="box44"]
+material = SubResource("m_cover")
+size = Vector3(0.252, 0.006, 0.32)
+
+[sub_resource type="BoxMesh" id="box45"]
+material = SubResource("m_cover")
+size = Vector3(0.26, 0.006, 0.32)
+
+[sub_resource type="BoxMesh" id="box46"]
+material = SubResource("m_cover")
+size = Vector3(0.256, 0.006, 0.32)
+
+[sub_resource type="BoxMesh" id="box47"]
+material = SubResource("m_cover")
+size = Vector3(0.252, 0.006, 0.32)
+
+[sub_resource type="BoxMesh" id="box48"]
+material = SubResource("m_cover")
+size = Vector3(0.26, 0.006, 0.32)
+
+[sub_resource type="BoxShape3D" id="col49"]
+size = Vector3(0.24, 0.06, 0.18)
+
+[sub_resource type="BoxMesh" id="box50"]
+material = SubResource("m_note")
+size = Vector3(0.15, 0.002, 0.066)
+
+[sub_resource type="BoxMesh" id="box51"]
+material = SubResource("m_note")
+size = Vector3(0.15, 0.002, 0.066)
+
+[sub_resource type="BoxShape3D" id="col52"]
+size = Vector3(0.22, 0.06, 0.14)
+
+[sub_resource type="BoxMesh" id="box53"]
+material = SubResource("m_note")
+size = Vector3(0.15, 0.002, 0.066)
+
+[sub_resource type="BoxMesh" id="box54"]
+material = SubResource("m_note")
+size = Vector3(0.15, 0.002, 0.066)
+
+[sub_resource type="BoxMesh" id="box55"]
+material = SubResource("m_steel")
+size = Vector3(0.56, 0.01, 0.62)
+
+[sub_resource type="BoxMesh" id="box56"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box57"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box58"]
+material = SubResource("m_steel")
+size = Vector3(0.56, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="box59"]
+material = SubResource("m_steel")
+size = Vector3(0.56, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="box60"]
+material = SubResource("m_steel")
+size = Vector3(0.56, 0.01, 0.62)
+
+[sub_resource type="BoxMesh" id="box61"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box62"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box63"]
+material = SubResource("m_steel")
+size = Vector3(0.56, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="box64"]
+material = SubResource("m_steel")
+size = Vector3(0.56, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="box65"]
+material = SubResource("m_steel")
+size = Vector3(0.62, 0.01, 0.62)
+
+[sub_resource type="BoxMesh" id="box66"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box67"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box68"]
+material = SubResource("m_steel")
+size = Vector3(0.62, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="box69"]
+material = SubResource("m_steel")
+size = Vector3(0.62, 0.06, 0.01)
+
+[sub_resource type="BoxShape3D" id="col70"]
+size = Vector3(0.8, 0.16, 0.62)
+
+[sub_resource type="BoxMesh" id="box71"]
+material = SubResource("m_steel")
+size = Vector3(0.8, 0.012, 0.62)
+
+[sub_resource type="BoxMesh" id="box72"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.05, 0.62)
+
+[sub_resource type="BoxMesh" id="box73"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.05, 0.62)
+
+[sub_resource type="BoxMesh" id="box74"]
+material = SubResource("m_steel")
+size = Vector3(0.8, 0.05, 0.01)
+
+[sub_resource type="BoxMesh" id="box75"]
+material = SubResource("m_steel")
+size = Vector3(0.8, 0.05, 0.01)
+
+[sub_resource type="BoxMesh" id="box76"]
+material = SubResource("m_board")
+size = Vector3(0.5, 0.12, 0.012)
+
+[sub_resource type="BoxMesh" id="box77"]
+material = SubResource("m_steel")
+size = Vector3(0.012, 0.2, 0.012)
+
+[sub_resource type="BoxMesh" id="box78"]
+material = SubResource("m_steel")
+size = Vector3(0.012, 0.2, 0.012)
+
+[sub_resource type="BoxMesh" id="box79"]
+material = SubResource("m_steel")
+size = Vector3(0.62, 0.01, 0.62)
+
+[sub_resource type="BoxMesh" id="box80"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box81"]
+material = SubResource("m_steel")
+size = Vector3(0.01, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="box82"]
+material = SubResource("m_steel")
+size = Vector3(0.62, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="box83"]
+material = SubResource("m_steel")
+size = Vector3(0.62, 0.06, 0.01)
+
+[sub_resource type="CylinderMesh" id="cyl84"]
+material = SubResource("m_steel")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 5.9
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="cyl85"]
+material = SubResource("m_steel")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 5.9
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="box86"]
+material = SubResource("m_insul")
+size = Vector3(3, 0.62, 0.75)
+
+[sub_resource type="BoxShape3D" id="col87"]
+size = Vector3(3, 0.62, 0.75)
+
+[sub_resource type="BoxMesh" id="box88"]
+material = SubResource("m_steel")
+size = Vector3(3.02, 0.05, 0.02)
+
+[sub_resource type="BoxShape3D" id="col89"]
+size = Vector3(0.96, 0.3, 0.72)
+
+[sub_resource type="BoxMesh" id="box90"]
+material = SubResource("m_steel")
+size = Vector3(0.02, 0.16, 0.75)
+
+[sub_resource type="BoxMesh" id="box91"]
+material = SubResource("m_steel")
+size = Vector3(0.02, 0.16, 0.75)
+
+[sub_resource type="BoxMesh" id="box92"]
+material = SubResource("m_steel")
+size = Vector3(1, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="box93"]
+material = SubResource("m_steel")
+size = Vector3(1, 0.16, 0.02)
+
+[sub_resource type="BoxShape3D" id="col94"]
+size = Vector3(0.96, 0.3, 0.72)
+
+[sub_resource type="BoxMesh" id="box95"]
+material = SubResource("m_steel")
+size = Vector3(0.02, 0.16, 0.75)
+
+[sub_resource type="BoxMesh" id="box96"]
+material = SubResource("m_steel")
+size = Vector3(0.02, 0.16, 0.75)
+
+[sub_resource type="BoxMesh" id="box97"]
+material = SubResource("m_steel")
+size = Vector3(1, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="box98"]
+material = SubResource("m_steel")
+size = Vector3(1, 0.16, 0.02)
+
+[sub_resource type="BoxShape3D" id="col99"]
+size = Vector3(0.96, 0.3, 0.72)
+
+[sub_resource type="BoxMesh" id="box100"]
+material = SubResource("m_steel")
+size = Vector3(0.02, 0.16, 0.75)
+
+[sub_resource type="BoxMesh" id="box101"]
+material = SubResource("m_steel")
+size = Vector3(0.02, 0.16, 0.75)
+
+[sub_resource type="BoxMesh" id="box102"]
+material = SubResource("m_steel")
+size = Vector3(1, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="box103"]
+material = SubResource("m_steel")
+size = Vector3(1, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="box104"]
+material = SubResource("m_wall")
+size = Vector3(0.55, 0.85, 0.6)
+
+[sub_resource type="BoxShape3D" id="col105"]
+size = Vector3(0.55, 0.85, 0.6)
+
+[sub_resource type="BoxShape3D" id="col106"]
+size = Vector3(0.55, 0.34, 0.6)
+
+[sub_resource type="BoxMesh" id="box107"]
+material = SubResource("m_steel")
+size = Vector3(0.55, 0.035, 0.6)
+
+[sub_resource type="BoxMesh" id="box108"]
+material = SubResource("m_dsteel")
+size = Vector3(0.4, 0.012, 0.44)
+
+[sub_resource type="CylinderMesh" id="cyl109"]
+material = SubResource("m_steel")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.26
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="cyl110"]
+material = SubResource("m_steel")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.2
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="cyl111"]
+material = SubResource("m_steel")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="m_water"]
+transparency = 1
+albedo_color = Color(0.75, 0.88, 1, 0.55)
+roughness = 0.05
+
+[sub_resource type="CylinderMesh" id="cyl112"]
+material = SubResource("m_water")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.24
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="box113"]
+material = SubResource("m_insul")
+size = Vector3(1.1, 0.72, 0.75)
+
+[sub_resource type="BoxShape3D" id="col114"]
+size = Vector3(1.1, 0.72, 0.75)
+
+[sub_resource type="BoxShape3D" id="col115"]
+size = Vector3(1.08, 0.3, 0.73)
+
+[sub_resource type="BoxMesh" id="box116"]
+material = SubResource("m_steel")
+size = Vector3(0.03, 0.2, 0.75)
+
+[sub_resource type="BoxMesh" id="box117"]
+material = SubResource("m_steel")
+size = Vector3(0.03, 0.2, 0.75)
+
+[sub_resource type="BoxMesh" id="box118"]
+material = SubResource("m_steel")
+size = Vector3(1.1, 0.2, 0.03)
+
+[sub_resource type="BoxMesh" id="box119"]
+material = SubResource("m_steel")
+size = Vector3(1.1, 0.2, 0.03)
+
+[sub_resource type="BoxMesh" id="box120"]
+material = SubResource("m_board")
+size = Vector3(0.03, 0.95, 1.25)
+
+[sub_resource type="BoxMesh" id="box121"]
+material = SubResource("m_wood")
+size = Vector3(0.045, 0.05, 1.33)
+
+[sub_resource type="BoxMesh" id="box122"]
+material = SubResource("m_wood")
+size = Vector3(0.045, 0.05, 1.33)
+
+[sub_resource type="BoxMesh" id="box123"]
+material = SubResource("m_tube")
+size = Vector3(1.2, 0.035, 0.05)
+
+[sub_resource type="BoxMesh" id="box124"]
+material = SubResource("m_tube")
+size = Vector3(1.2, 0.035, 0.05)
+
+[sub_resource type="BoxMesh" id="box125"]
+material = SubResource("m_pave")
+size = Vector3(24, 0.2, 2.4)
+
+[sub_resource type="BoxMesh" id="box126"]
+material = SubResource("m_road")
+size = Vector3(24, 0.2, 6)
+
+[sub_resource type="BoxMesh" id="box127"]
+material = SubResource("m_pave")
+size = Vector3(24, 0.2, 1.6)
+
+[sub_resource type="BoxMesh" id="box128"]
+material = SubResource("m_paint")
+size = Vector3(24, 0.01, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="m_house0"]
+albedo_color = Color(0.72, 0.62, 0.42, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="m_shut0"]
+albedo_color = Color(0.16, 0.32, 0.48, 1)
+metallic = 0
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="m_glass0"]
+albedo_color = Color(0.12, 0.16, 0.2, 1)
+metallic = 0
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="box129"]
+material = SubResource("m_house0")
+size = Vector3(3.95, 5.5, 3)
+
+[sub_resource type="BoxMesh" id="box130"]
+material = SubResource("m_shut0")
+size = Vector3(3, 2.3, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="m_awn0"]
+albedo_color = Color(0.24, 0.48, 0.72, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box131"]
+material = SubResource("m_awn0")
+size = Vector3(3.4, 0.06, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="m_sign0"]
+albedo_color = Color(0.3, 0.36, 0.34, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box132"]
+material = SubResource("m_sign0")
+size = Vector3(3, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="box133"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="BoxMesh" id="box134"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="m_house1"]
+albedo_color = Color(0.42, 0.58, 0.62, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="m_shut1"]
+albedo_color = Color(0.45, 0.16, 0.14, 1)
+metallic = 0
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box135"]
+material = SubResource("m_house1")
+size = Vector3(3.95, 6.6, 3)
+
+[sub_resource type="BoxMesh" id="box136"]
+material = SubResource("m_shut1")
+size = Vector3(3, 2.3, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="m_awn1"]
+albedo_color = Color(0.675, 0.24, 0.21, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box137"]
+material = SubResource("m_awn1")
+size = Vector3(3.4, 0.06, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="m_sign1"]
+albedo_color = Color(0.18, 0.4, 0.3, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box138"]
+material = SubResource("m_sign1")
+size = Vector3(3, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="box139"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="BoxMesh" id="box140"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="m_house2"]
+albedo_color = Color(0.76, 0.48, 0.38, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="m_shut2"]
+albedo_color = Color(0.3, 0.36, 0.34, 1)
+metallic = 0
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box141"]
+material = SubResource("m_house2")
+size = Vector3(3.95, 7.7, 3)
+
+[sub_resource type="BoxMesh" id="box142"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="BoxMesh" id="box143"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="m_house3"]
+albedo_color = Color(0.62, 0.68, 0.5, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="m_shut3"]
+albedo_color = Color(0.18, 0.4, 0.3, 1)
+metallic = 0
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box144"]
+material = SubResource("m_house3")
+size = Vector3(3.95, 6.05, 3)
+
+[sub_resource type="BoxMesh" id="box145"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="BoxMesh" id="box146"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="m_house4"]
+albedo_color = Color(0.7, 0.66, 0.62, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="m_shut4"]
+albedo_color = Color(0.4, 0.34, 0.18, 1)
+metallic = 0
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box147"]
+material = SubResource("m_house4")
+size = Vector3(3.95, 7.15, 3)
+
+[sub_resource type="BoxMesh" id="box148"]
+material = SubResource("m_shut4")
+size = Vector3(3, 2.3, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="m_awn4"]
+albedo_color = Color(0.6, 0.51, 0.27, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box149"]
+material = SubResource("m_awn4")
+size = Vector3(3.4, 0.06, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="m_sign4"]
+albedo_color = Color(0.16, 0.32, 0.48, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box150"]
+material = SubResource("m_sign4")
+size = Vector3(3, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="box151"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="BoxMesh" id="box152"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="m_house5"]
+albedo_color = Color(0.5, 0.48, 0.62, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="m_shut5"]
+albedo_color = Color(0.35, 0.2, 0.4, 1)
+metallic = 0
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box153"]
+material = SubResource("m_house5")
+size = Vector3(3.95, 5.5, 3)
+
+[sub_resource type="BoxMesh" id="box154"]
+material = SubResource("m_shut5")
+size = Vector3(3, 2.3, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="m_awn5"]
+albedo_color = Color(0.525, 0.3, 0.6, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="box155"]
+material = SubResource("m_awn5")
+size = Vector3(3.4, 0.06, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="m_sign5"]
+albedo_color = Color(0.45, 0.16, 0.14, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="box156"]
+material = SubResource("m_sign5")
+size = Vector3(3, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="box157"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="BoxMesh" id="box158"]
+material = SubResource("m_glass0")
+size = Vector3(0.9, 1, 0.06)
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.25
+height = 1.75
+
+[node name="Shop" type="Node3D" unique_id=380227442]
+script = ExtResource("ShopGame")
+Menu = [SubResource("t_chicken"), SubResource("t_mutton"), SubResource("t_beef")]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("box1")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("col2")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall"]
+mesh = SubResource("box3")
+
+[node name="Shape" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("col4")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 1.6, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("box5")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("col6")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 1.6, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("box7")
+
+[node name="Shape" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("col8")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.12, 0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("box9")
+
+[node name="Shape" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("col10")
+
+[node name="Beam" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, -1.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="Beam"]
+mesh = SubResource("box11")
+
+[node name="Shape" type="CollisionShape3D" parent="Beam"]
+shape = SubResource("col12")
+
+[node name="PillarLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.55, -1.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="PillarLeft"]
+mesh = SubResource("box13")
+
+[node name="Shape" type="CollisionShape3D" parent="PillarLeft"]
+shape = SubResource("col14")
+
+[node name="PillarRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.55, -1.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="PillarRight"]
+mesh = SubResource("box15")
+
+[node name="Shape" type="CollisionShape3D" parent="PillarRight"]
+shape = SubResource("col16")
+
+[node name="Shutter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -1.5)
+mesh = SubResource("box17")
+
+[node name="Counter" type="StaticBody3D" parent="." groups=["surface"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Counter"]
+mesh = SubResource("box18")
+
+[node name="Shape" type="CollisionShape3D" parent="Counter"]
+shape = SubResource("col19")
+
+[node name="CounterFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -1.42)
+mesh = SubResource("box20")
+
+[node name="CounterBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.59)
+mesh = SubResource("box21")
+
+[node name="Block" type="StaticBody3D" parent="." groups=["surface"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.95)
+
+[node name="Mesh" type="MeshInstance3D" parent="Block"]
+mesh = SubResource("blockmesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Block"]
+shape = SubResource("blockshape")
+
+[node name="BlockTop" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.93)
+
+[node name="Scale" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.9, -0.98)
+script = ExtResource("MeatScale")
+
+[node name="Base" type="StaticBody3D" parent="Scale" groups=["scale"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scale/Base"]
+mesh = SubResource("box23")
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/Base"]
+shape = SubResource("col24")
+
+[node name="Neck" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("box25")
+
+[node name="Plate" type="StaticBody3D" parent="Scale" groups=["scale"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.111, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scale/Plate"]
+mesh = SubResource("box26")
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/Plate"]
+shape = SubResource("col27")
+
+[node name="RimL" type="StaticBody3D" parent="Scale" groups=["scale"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.206, 0.13, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scale/RimL"]
+mesh = SubResource("box28")
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/RimL"]
+shape = SubResource("col29")
+
+[node name="RimR" type="StaticBody3D" parent="Scale" groups=["scale"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.206, 0.13, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scale/RimR"]
+mesh = SubResource("box30")
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/RimR"]
+shape = SubResource("col31")
+
+[node name="RimN" type="StaticBody3D" parent="Scale" groups=["scale"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0.166)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scale/RimN"]
+mesh = SubResource("box32")
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/RimN"]
+shape = SubResource("col33")
+
+[node name="RimF" type="StaticBody3D" parent="Scale" groups=["scale"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, -0.166)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scale/RimF"]
+mesh = SubResource("box34")
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/RimF"]
+shape = SubResource("col35")
+
+[node name="Pole" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.2)
+mesh = SubResource("box36")
+
+[node name="Screen" type="StaticBody3D" parent="Scale" groups=["scale"]]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 0.4, -0.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Scale/Screen"]
+mesh = SubResource("box37")
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/Screen"]
+shape = SubResource("col38")
+
+[node name="Glass" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 0.4065, -0.18)
+mesh = SubResource("box39")
+
+[node name="Display" type="Label3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, -0.02, 0.4075, -0.1765)
+pixel_size = 0.0009
+shaded = false
+text = "0.000"
+font_size = 64
+outline_size = 0
+modulate = Color(1, 0.16, 0.08, 1)
+
+[node name="Unit" type="Label3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0.088, 0.399, -0.179)
+pixel_size = 0.0005
+text = "kg"
+font_size = 40
+outline_size = 0
+modulate = Color(1, 0.16, 0.08, 1)
+
+[node name="Tray" type="Area3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Scale/Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+shape = SubResource("col40")
+
+[node name="Covers" type="StaticBody3D" parent="." groups=["covers"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 0.9, -0.95)
+
+[node name="Shape" type="CollisionShape3D" parent="Covers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("col41")
+
+[node name="Sheet0" type="MeshInstance3D" parent="Covers"]
+transform = Transform3D(0.99863, 0, -0.052336, 0, 1, 0, 0.052336, 0, 0.99863, -0.008, 0.004, -0.006)
+mesh = SubResource("box42")
+
+[node name="Sheet1" type="MeshInstance3D" parent="Covers"]
+transform = Transform3D(0.999848, 0, -0.017452, 0, 1, 0, 0.017452, 0, 0.999848, 0.004, 0.0115, 0)
+mesh = SubResource("box43")
+
+[node name="Sheet2" type="MeshInstance3D" parent="Covers"]
+transform = Transform3D(0.999848, 0, 0.017452, 0, 1, 0, -0.017452, 0, 0.999848, -0.004, 0.019, 0.006)
+mesh = SubResource("box44")
+
+[node name="Sheet3" type="MeshInstance3D" parent="Covers"]
+transform = Transform3D(0.99863, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.99863, 0.008, 0.0265, -0.003)
+mesh = SubResource("box45")
+
+[node name="Sheet4" type="MeshInstance3D" parent="Covers"]
+transform = Transform3D(0.999391, 0, -0.034899, 0, 1, 0, 0.034899, 0, 0.999391, 0, 0.034, 0.003)
+mesh = SubResource("box46")
+
+[node name="Sheet5" type="MeshInstance3D" parent="Covers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 0.0415, -0.006)
+mesh = SubResource("box47")
+
+[node name="Sheet6" type="MeshInstance3D" parent="Covers"]
+transform = Transform3D(0.999391, 0, 0.034899, 0, 1, 0, -0.034899, 0, 0.999391, 0.004, 0.049, 0)
+mesh = SubResource("box48")
+
+[node name="Sign" type="Label3D" parent="Covers"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.054, 0.02)
+pixel_size = 0.0007
+text = "COVERS"
+font_size = 48
+outline_size = 0
+modulate = Color(0.85, 0.85, 0.85, 1)
+
+[node name="Money" type="StaticBody3D" parent="." groups=["money"]]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, -0.5, 0.9, -1.12)
+
+[node name="Shape" type="CollisionShape3D" parent="Money"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("col49")
+
+[node name="Note1" type="MeshInstance3D" parent="Money"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box50")
+
+[node name="Note2" type="MeshInstance3D" parent="Money"]
+transform = Transform3D(0.970296, 0, 0.241922, 0, 1, 0, -0.241922, 0, 0.970296, 0.02, 0.0055, 0.02)
+mesh = SubResource("box51")
+
+[node name="Rupee" type="Label3D" parent="Money"]
+transform = Transform3D(0.970296, -0.241922, 0, 0, 0, 1, -0.241922, -0.970296, 0, 0.02, 0.0072, 0.02)
+pixel_size = 0.0007
+text = "₹"
+font_size = 64
+outline_size = 0
+modulate = Color(0.2, 0.22, 0.1, 1)
+
+[node name="PackMoney" type="StaticBody3D" parent="." groups=["money"]]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 1.38, 0.9, -1.27)
+
+[node name="Shape" type="CollisionShape3D" parent="PackMoney"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("col52")
+
+[node name="Note1" type="MeshInstance3D" parent="PackMoney"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("box53")
+
+[node name="Note2" type="MeshInstance3D" parent="PackMoney"]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, 0.015, 0.0055, 0.012)
+mesh = SubResource("box54")
+
+[node name="Rupee" type="Label3D" parent="PackMoney"]
+transform = Transform3D(0.978148, -0.207912, 0, 0, 0, 1, -0.207912, -0.978148, 0, 0.015, 0.0072, 0.012)
+pixel_size = 0.0007
+text = "₹"
+font_size = 64
+outline_size = 0
+modulate = Color(0.2, 0.22, 0.1, 1)
+
+[node name="TrayChicken" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.9, -1)
+
+[node name="Bottom" type="MeshInstance3D" parent="TrayChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+mesh = SubResource("box55")
+
+[node name="L" type="MeshInstance3D" parent="TrayChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.035, 0)
+mesh = SubResource("box56")
+
+[node name="R" type="MeshInstance3D" parent="TrayChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.035, 0)
+mesh = SubResource("box57")
+
+[node name="N" type="MeshInstance3D" parent="TrayChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.31)
+mesh = SubResource("box58")
+
+[node name="F" type="MeshInstance3D" parent="TrayChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.31)
+mesh = SubResource("box59")
+
+[node name="Meat" type="Node3D" parent="TrayChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+script = ExtResource("MeatTray")
+Type = SubResource("t_chicken")
+Area = Vector2(0.51, 0.57)
+Count = 20
+
+[node name="TrayMutton" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.66, 0.9, -1)
+
+[node name="Bottom" type="MeshInstance3D" parent="TrayMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+mesh = SubResource("box60")
+
+[node name="L" type="MeshInstance3D" parent="TrayMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.035, 0)
+mesh = SubResource("box61")
+
+[node name="R" type="MeshInstance3D" parent="TrayMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.035, 0)
+mesh = SubResource("box62")
+
+[node name="N" type="MeshInstance3D" parent="TrayMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.31)
+mesh = SubResource("box63")
+
+[node name="F" type="MeshInstance3D" parent="TrayMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.31)
+mesh = SubResource("box64")
+
+[node name="Meat" type="Node3D" parent="TrayMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+script = ExtResource("MeatTray")
+Type = SubResource("t_mutton")
+Area = Vector2(0.51, 0.57)
+Count = 24
+
+[node name="TrayBeef" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.9, -1)
+
+[node name="Bottom" type="MeshInstance3D" parent="TrayBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+mesh = SubResource("box65")
+
+[node name="L" type="MeshInstance3D" parent="TrayBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 0.035, 0)
+mesh = SubResource("box66")
+
+[node name="R" type="MeshInstance3D" parent="TrayBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.035, 0)
+mesh = SubResource("box67")
+
+[node name="N" type="MeshInstance3D" parent="TrayBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.31)
+mesh = SubResource("box68")
+
+[node name="F" type="MeshInstance3D" parent="TrayBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.31)
+mesh = SubResource("box69")
+
+[node name="Meat" type="Node3D" parent="TrayBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+script = ExtResource("MeatTray")
+Type = SubResource("t_beef")
+Area = Vector2(0.57, 0.57)
+Count = 20
+
+[node name="PackDisplay" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.915, -1)
+script = ExtResource("PackShelf")
+Columns = 4
+Rows = 3
+Layers = 2
+
+[node name="Shape" type="CollisionShape3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("col70")
+
+[node name="Plate" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.007, 0)
+mesh = SubResource("box71")
+
+[node name="L" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.01, 0)
+mesh = SubResource("box72")
+
+[node name="R" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.01, 0)
+mesh = SubResource("box73")
+
+[node name="N" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.31)
+mesh = SubResource("box74")
+
+[node name="F" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.31)
+mesh = SubResource("box75")
+
+[node name="Sign" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.32)
+mesh = SubResource("box76")
+
+[node name="SignPostL" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.09, -0.32)
+mesh = SubResource("box77")
+
+[node name="SignPostR" type="MeshInstance3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.09, -0.32)
+mesh = SubResource("box78")
+
+[node name="SignText" type="Label3D" parent="PackDisplay"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.312)
+pixel_size = 0.0008
+text = "READY PACKS"
+font_size = 64
+outline_size = 0
+modulate = Color(0.95, 0.94, 0.86, 1)
+
+[node name="TrayMuttonWhole" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.9, -1)
+
+[node name="Bottom" type="MeshInstance3D" parent="TrayMuttonWhole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+mesh = SubResource("box79")
+
+[node name="L" type="MeshInstance3D" parent="TrayMuttonWhole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 0.035, 0)
+mesh = SubResource("box80")
+
+[node name="R" type="MeshInstance3D" parent="TrayMuttonWhole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.035, 0)
+mesh = SubResource("box81")
+
+[node name="N" type="MeshInstance3D" parent="TrayMuttonWhole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.31)
+mesh = SubResource("box82")
+
+[node name="F" type="MeshInstance3D" parent="TrayMuttonWhole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.31)
+mesh = SubResource("box83")
+
+[node name="Meat" type="Node3D" parent="TrayMuttonWhole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+script = ExtResource("MeatTray")
+Type = SubResource("t_mutton")
+Area = Vector2(0.57, 0.57)
+Count = 8
+WholePieces = true
+
+[node name="RailFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 2.44, -1.18)
+mesh = SubResource("cyl84")
+
+[node name="RailBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 2.44, 2.2)
+mesh = SubResource("cyl85")
+
+[node name="Hanging1" type="Node3D" parent="."]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, -2.68, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 0
+Look = SubResource("t_carcass")
+
+[node name="Hanging2" type="Node3D" parent="."]
+transform = Transform3D(0.978148, 0, -0.207912, 0, 1, 0, 0.207912, 0, 0.978148, -2.25, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 0
+Look = SubResource("t_carcass")
+
+[node name="Hanging3" type="Node3D" parent="."]
+transform = Transform3D(0.996195, 0, 0.087156, 0, 1, 0, -0.087156, 0, 0.996195, -1.82, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 0
+Look = SubResource("t_carcass")
+
+[node name="Hanging4" type="Node3D" parent="."]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -1.42, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging5" type="Node3D" parent="."]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, -1.2, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging7" type="Node3D" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 1.12, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 1
+Look = SubResource("t_carcass")
+
+[node name="Hanging8" type="Node3D" parent="."]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 1.42, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 1
+Look = SubResource("t_carcass")
+
+[node name="Hanging9" type="Node3D" parent="."]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 2.72, 2.42, -1.18)
+script = ExtResource("HangingMeat")
+Kind = 2
+Look = SubResource("t_carcass")
+
+[node name="Hanging10" type="Node3D" parent="."]
+transform = Transform3D(-0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, -0.906308, -2.7, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging11" type="Node3D" parent="."]
+transform = Transform3D(-0.996195, 0, 0.087156, 0, 1, 0, -0.087156, 0, -0.996195, -2.43, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging12" type="Node3D" parent="."]
+transform = Transform3D(-0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, -0.965926, -2.16, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging13" type="Node3D" parent="."]
+transform = Transform3D(-0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965926, -1.89, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging14" type="Node3D" parent="."]
+transform = Transform3D(-0.996195, 0, -0.087156, 0, 1, 0, 0.087156, 0, -0.996195, -1.62, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging15" type="Node3D" parent="."]
+transform = Transform3D(-0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, -0.906308, -1.35, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging16" type="Node3D" parent="."]
+transform = Transform3D(-0.996195, 0, 0.087156, 0, 1, 0, -0.087156, 0, -0.996195, -1.08, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 3
+Look = SubResource("t_skin")
+
+[node name="Hanging17" type="Node3D" parent="."]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, -0.55, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 1
+Look = SubResource("t_carcass")
+
+[node name="Hanging18" type="Node3D" parent="."]
+transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, -0.22, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 1
+Look = SubResource("t_carcass")
+
+[node name="Hanging19" type="Node3D" parent="."]
+transform = Transform3D(-0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, -0.984808, 0.11, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 1
+Look = SubResource("t_carcass")
+
+[node name="Hanging20" type="Node3D" parent="."]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 0.44, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 1
+Look = SubResource("t_carcass")
+
+[node name="Hanging21" type="Node3D" parent="."]
+transform = Transform3D(-0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, -0.984808, 1.05, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 0
+Look = SubResource("t_carcass")
+
+[node name="Hanging22" type="Node3D" parent="."]
+transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, 1.55, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 0
+Look = SubResource("t_carcass")
+
+[node name="Hanging23" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.15, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 2
+Look = SubResource("t_carcass")
+
+[node name="Hanging24" type="Node3D" parent="."]
+transform = Transform3D(-0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965926, 2.7, 2.42, 2.2)
+script = ExtResource("HangingMeat")
+Kind = 2
+Look = SubResource("t_carcass")
+
+[node name="StorageBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="StorageBody"]
+mesh = SubResource("box86")
+
+[node name="Shape" type="CollisionShape3D" parent="StorageBody"]
+shape = SubResource("col87")
+
+[node name="StorageTrim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 1.72)
+mesh = SubResource("box88")
+
+[node name="StorageChicken" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.63, 2.1)
+script = ExtResource("StorageBin")
+Type = SubResource("t_chicken")
+Stock = 5
+Most = 16
+Area = Vector2(0.86, 0.6)
+
+[node name="Shape" type="CollisionShape3D" parent="StorageChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+shape = SubResource("col89")
+
+[node name="L" type="MeshInstance3D" parent="StorageChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.07, 0)
+mesh = SubResource("box90")
+
+[node name="R" type="MeshInstance3D" parent="StorageChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.07, 0)
+mesh = SubResource("box91")
+
+[node name="N" type="MeshInstance3D" parent="StorageChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.365)
+mesh = SubResource("box92")
+
+[node name="F" type="MeshInstance3D" parent="StorageChicken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.365)
+mesh = SubResource("box93")
+
+[node name="Name" type="Label3D" parent="StorageChicken"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.2, -0.39)
+pixel_size = 0.0016
+text = "CHICKEN"
+font_size = 64
+outline_size = 0
+modulate = Color(0.5, 0.05, 0.05, 1)
+
+[node name="StorageMutton" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 2.1)
+script = ExtResource("StorageBin")
+Type = SubResource("t_mutton")
+Stock = 1
+Most = 8
+Area = Vector2(0.86, 0.6)
+
+[node name="Shape" type="CollisionShape3D" parent="StorageMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+shape = SubResource("col94")
+
+[node name="L" type="MeshInstance3D" parent="StorageMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.07, 0)
+mesh = SubResource("box95")
+
+[node name="R" type="MeshInstance3D" parent="StorageMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.07, 0)
+mesh = SubResource("box96")
+
+[node name="N" type="MeshInstance3D" parent="StorageMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.365)
+mesh = SubResource("box97")
+
+[node name="F" type="MeshInstance3D" parent="StorageMutton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.365)
+mesh = SubResource("box98")
+
+[node name="Name" type="Label3D" parent="StorageMutton"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.2, -0.39)
+pixel_size = 0.0016
+text = "MUTTON"
+font_size = 64
+outline_size = 0
+modulate = Color(0.5, 0.05, 0.05, 1)
+
+[node name="StorageBeef" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.63, 2.1)
+script = ExtResource("StorageBin")
+Type = SubResource("t_beef")
+Stock = 1
+Most = 6
+Area = Vector2(0.86, 0.6)
+
+[node name="Shape" type="CollisionShape3D" parent="StorageBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+shape = SubResource("col99")
+
+[node name="L" type="MeshInstance3D" parent="StorageBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.07, 0)
+mesh = SubResource("box100")
+
+[node name="R" type="MeshInstance3D" parent="StorageBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 0.07, 0)
+mesh = SubResource("box101")
+
+[node name="N" type="MeshInstance3D" parent="StorageBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.365)
+mesh = SubResource("box102")
+
+[node name="F" type="MeshInstance3D" parent="StorageBeef"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.365)
+mesh = SubResource("box103")
+
+[node name="Name" type="Label3D" parent="StorageBeef"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.2, -0.39)
+pixel_size = 0.0016
+text = "BEEF"
+font_size = 64
+outline_size = 0
+modulate = Color(0.5, 0.05, 0.05, 1)
+
+[node name="SinkBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.425, 0.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="SinkBody"]
+mesh = SubResource("box104")
+
+[node name="Shape" type="CollisionShape3D" parent="SinkBody"]
+shape = SubResource("col105")
+
+[node name="Tap" type="StaticBody3D" parent="." groups=["tap"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.87, 0.55)
+
+[node name="Shape" type="CollisionShape3D" parent="Tap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.14, 0)
+shape = SubResource("col106")
+
+[node name="Rim" type="MeshInstance3D" parent="Tap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("box107")
+
+[node name="Bowl" type="MeshInstance3D" parent="Tap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.016, 0)
+mesh = SubResource("box108")
+
+[node name="Pipe" type="MeshInstance3D" parent="Tap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.14, 0)
+mesh = SubResource("cyl109")
+
+[node name="Spout" type="MeshInstance3D" parent="Tap"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.11, 0.265, 0)
+mesh = SubResource("cyl110")
+
+[node name="Handle" type="MeshInstance3D" parent="Tap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.285, 0)
+mesh = SubResource("cyl111")
+
+[node name="Water" type="MeshInstance3D" parent="Tap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.14, 0)
+mesh = SubResource("cyl112")
+
+[node name="TapSign" type="Label3D" parent="Tap"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.28, 0.62, 0)
+pixel_size = 0.0016
+text = "WASH HERE"
+font_size = 64
+outline_size = 0
+modulate = Color(0.05, 0.25, 0.5, 1)
+
+[node name="FreezerBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.36, 2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="FreezerBody"]
+mesh = SubResource("box113")
+
+[node name="Shape" type="CollisionShape3D" parent="FreezerBody"]
+shape = SubResource("col114")
+
+[node name="PackFreezer" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.2, 0.725, 2.1)
+script = ExtResource("PackShelf")
+Freezer = true
+Columns = 5
+Rows = 3
+Layers = 4
+
+[node name="Shape" type="CollisionShape3D" parent="PackFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+shape = SubResource("col115")
+
+[node name="L" type="MeshInstance3D" parent="PackFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.535, 0.09, 0)
+mesh = SubResource("box116")
+
+[node name="R" type="MeshInstance3D" parent="PackFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.535, 0.09, 0)
+mesh = SubResource("box117")
+
+[node name="N" type="MeshInstance3D" parent="PackFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0.36)
+mesh = SubResource("box118")
+
+[node name="F" type="MeshInstance3D" parent="PackFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -0.36)
+mesh = SubResource("box119")
+
+[node name="FreezerName" type="Label3D" parent="PackFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.385)
+pixel_size = 0.0014
+text = "PACK FREEZER"
+font_size = 64
+outline_size = 0
+modulate = Color(0.05, 0.2, 0.5, 1)
+
+[node name="RateBoard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.98, 1.72, 0.35)
+mesh = SubResource("box120")
+
+[node name="RateFrameT" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.98, 2.21, 0.35)
+mesh = SubResource("box121")
+
+[node name="RateFrameB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.98, 1.23, 0.35)
+mesh = SubResource("box122")
+
+[node name="Rates" type="Label3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.96, 1.72, 0.35)
+pixel_size = 0.0021
+text = "TODAY'S RATE  (1 KG)
+
+CHICKEN   ₹240
+MUTTON   ₹850
+BEEF   ₹400"
+font_size = 56
+outline_size = 0
+modulate = Color(0.95, 0.94, 0.86, 1)
+
+[node name="TubeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.98, -0.1)
+mesh = SubResource("box123")
+cast_shadow = 0
+
+[node name="TubeLightL" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.75, -0.1)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 0.55
+omni_range = 5.5
+light_specular = 0.6
+
+[node name="TubeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.98, -0.1)
+mesh = SubResource("box124")
+cast_shadow = 0
+
+[node name="TubeLightR" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.75, -0.1)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 0.55
+omni_range = 5.5
+light_specular = 0.6
+
+[node name="CounterLamp" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.207912, 0.978148, 0, -0.978148, 0.207912, 0.25, 2.75, -0.55)
+light_color = Color(1, 0.94, 0.85, 1)
+light_energy = 2.2
+light_size = 0.05
+shadow_enabled = true
+spot_range = 4.0
+spot_angle = 52.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.927184, -0.278387, 0.250661, 0, 0.669131, 0.743145, -0.374607, 0.689032, -0.620407, 0, 5, -3)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 0.75
+shadow_enabled = true
+directional_shadow_max_distance = 25.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Pavement" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -2.8)
+mesh = SubResource("box125")
+
+[node name="Road" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -7)
+mesh = SubResource("box126")
+
+[node name="FarPavement" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -10.8)
+mesh = SubResource("box127")
+
+[node name="RoadLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.095, -7)
+mesh = SubResource("box128")
+
+[node name="House0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.75, -13.1)
+mesh = SubResource("box129")
+
+[node name="HouseShop0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.15, -11.6)
+mesh = SubResource("box130")
+
+[node name="Awning0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.970296, -0.241922, 0, 0.241922, 0.970296, -10, 2.6, -11.2)
+mesh = SubResource("box131")
+
+[node name="SignBoard0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, -11.6)
+mesh = SubResource("box132")
+
+[node name="Window0a" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 4.2, -11.6)
+mesh = SubResource("box133")
+
+[node name="Window0b" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4.2, -11.6)
+mesh = SubResource("box134")
+
+[node name="House1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.3, -13.1)
+mesh = SubResource("box135")
+
+[node name="HouseShop1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.15, -11.6)
+mesh = SubResource("box136")
+
+[node name="Awning1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.970296, -0.241922, 0, 0.241922, 0.970296, -6, 2.6, -11.2)
+mesh = SubResource("box137")
+
+[node name="SignBoard1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, -11.6)
+mesh = SubResource("box138")
+
+[node name="Window1a" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.2, -11.6)
+mesh = SubResource("box139")
+
+[node name="Window1b" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.2, -11.6)
+mesh = SubResource("box140")
+
+[node name="House2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.85, -13.1)
+mesh = SubResource("box141")
+
+[node name="Window2a" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4.2, -11.6)
+mesh = SubResource("box142")
+
+[node name="Window2b" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.2, -11.6)
+mesh = SubResource("box143")
+
+[node name="House3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.025, -13.1)
+mesh = SubResource("box144")
+
+[node name="Window3a" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.2, -11.6)
+mesh = SubResource("box145")
+
+[node name="Window3b" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.2, -11.6)
+mesh = SubResource("box146")
+
+[node name="House4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.575, -13.1)
+mesh = SubResource("box147")
+
+[node name="HouseShop4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.15, -11.6)
+mesh = SubResource("box148")
+
+[node name="Awning4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.970296, -0.241922, 0, 0.241922, 0.970296, 6, 2.6, -11.2)
+mesh = SubResource("box149")
+
+[node name="SignBoard4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, -11.6)
+mesh = SubResource("box150")
+
+[node name="Window4a" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.2, -11.6)
+mesh = SubResource("box151")
+
+[node name="Window4b" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.2, -11.6)
+mesh = SubResource("box152")
+
+[node name="House5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.75, -13.1)
+mesh = SubResource("box153")
+
+[node name="HouseShop5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.15, -11.6)
+mesh = SubResource("box154")
+
+[node name="Awning5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.970296, -0.241922, 0, 0.241922, 0.970296, 10, 2.6, -11.2)
+mesh = SubResource("box155")
+
+[node name="SignBoard5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3, -11.6)
+mesh = SubResource("box156")
+
+[node name="Window5a" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4.2, -11.6)
+mesh = SubResource("box157")
+
+[node name="Window5b" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 4.2, -11.6)
+mesh = SubResource("box158")
+
+[node name="RivalA" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -11.45)
+script = ExtResource("RivalShop")
+ShopName = "Anbu Meat Stall"
+Stars = 3.4
+PriceLevel = 0.96
+Paint = Color(0.12, 0.3, 0.5, 1)
+Carcass = SubResource("t_carcass")
+ChickenSkin = SubResource("t_skin")
+
+[node name="RivalB" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -11.45)
+script = ExtResource("RivalShop")
+ShopName = "Royal Mutton Shop"
+Stars = 3.8
+PriceLevel = 1.03
+Paint = Color(0.13, 0.38, 0.2, 1)
+Carcass = SubResource("t_carcass")
+ChickenSkin = SubResource("t_skin")
+
+[node name="Van" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, -0.1, -5.4)
+script = ExtResource("DeliveryVan")
+
+[node name="Book" type="CanvasLayer" parent="."]
+script = ExtResource("ShopBook")
+
+[node name="Sound" type="Node" parent="."]
+script = ExtResource("Sfx")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+script = ExtResource("Player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("body")
+
+[node name="Head" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 1.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+current = true
+near = 0.03
+
+[node name="Knife" type="Node3D" parent="Player"]
+script = ExtResource("Knife")
+
+[node name="Model" type="Node3D" parent="Player/Knife"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.4, -0.5)
+top_level = true
+
+[node name="Blade" type="MeshInstance3D" parent="Player/Knife/Model"]
+mesh = ExtResource("kblade")
+material_override = SubResource("m_blade")
+
+[node name="Handle" type="MeshInstance3D" parent="Player/Knife/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034, 0.235)
+mesh = ExtResource("khandle")
+material_override = SubResource("m_handle")
+
+[node name="CutLine" type="MeshInstance3D" parent="Player/Knife"]
+top_level = true
+material_override = SubResource("m_line")
+cast_shadow = 0
+
+[node name="Hands" type="Node3D" parent="Player"]
+script = ExtResource("Hands")
+
+[node name="HUD" type="CanvasLayer" parent="Player"]
+
+
+[node name="Crosshair" type="ColorRect" parent="Player/HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Tools" type="Label" parent="Player/HUD"]
+anchors_preset = 2
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 24.0
+offset_top = -84.0
+offset_right = 640.0
+offset_bottom = -18.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 0
+vertical_alignment = 2
+
+[node name="Info" type="Label" parent="Player/HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -400.0
+offset_top = -190.0
+offset_right = 400.0
+offset_bottom = -100.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Order" type="Label" parent="Player/HUD"]
+anchors_preset = 0
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 420.0
+offset_bottom = 100.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 0
+
+[node name="Cash" type="Label" parent="Player/HUD"]
+anchors_preset = 1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -460.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 220.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+
+[node name="Message" type="Label" parent="Player/HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -270.0
+offset_top = 96.0
+offset_right = 270.0
+offset_bottom = 180.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+
+[node name="Menu" type="CanvasLayer" parent="."]
+script = ExtResource("GameMenu")
